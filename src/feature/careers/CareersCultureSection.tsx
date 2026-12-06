@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 
 import { LinkedInIcon } from '@/assets/icons';
@@ -118,6 +119,17 @@ const teamMembers = [
     linkedinUrl: 'https://www.linkedin.com/in/hkjbrian/',
   },
 ];
+
+const fourthGenerationMembers: { id: string; name: string; role: string; linkedinUrl?: string }[] =
+  [
+    ...teamMembers.filter((member) =>
+      ['kim-hyeonsu', 'kang-minje', 'han-gyeongjun'].includes(member.id),
+    ),
+    { id: 'lee-minuk', name: '이민욱', role: 'Product Manager' },
+    { id: 'lee-sanha', name: '이산하', role: 'Product Designer' },
+    { id: 'hwang-eunha', name: '황은하', role: 'Product Designer' },
+    { id: 'choi-yunjeong', name: '최윤정', role: 'Front-end Developer' },
+  ];
 
 const aiWorkflow = {
   name: 'AI Workflow',
@@ -244,6 +256,7 @@ function ImageFrame({
 }
 
 export function CareersCultureSection({ className }: { className?: string }) {
+  const [selectedGeneration, setSelectedGeneration] = useState(4);
   return (
     <section className={cn('w-full bg-background', className)}>
       <Content className="flex flex-col gap-16 py-16 md:py-24 xl:py-32">
@@ -396,37 +409,104 @@ export function CareersCultureSection({ className }: { className?: string }) {
             </p>
           </div>
 
-          <div className="mt-12 grid gap-4 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
-            {teamMembers.map((member) => (
-              <article
-                key={member.id}
-                className="flex min-h-[18rem] flex-col rounded-r4 border border-border bg-surface p-6"
-              >
-                <h3 className={cn(careersTypography.contentMain, 'font-semibold text-foreground')}>
-                  {member.name}
-                </h3>
-                <p
+          <div className="mt-16 border-t border-border pt-12">
+            <p className={cn(careersTypography.sectionGuide, 'font-semibold text-primary')}>
+              Our people
+            </p>
+            <h2 className={cn(careersTypography.sectionMain, 'mt-4 font-bold text-foreground')}>
+              똑독을 함께 만들어온 사람들
+            </h2>
+            <p className={cn(careersTypography.sectionSupporting, 'mt-3 text-foreground-muted')}>
+              각자의 경험과 아이디어를 나누며 똑독을 만들어온 팀원들을 소개합니다.
+            </p>
+            <div
+              className="mt-8 flex gap-2 border-b border-border"
+              role="tablist"
+              aria-label="팀원 기수 선택"
+            >
+              {[1, 2, 3, 4].map((generation) => (
+                <button
+                  key={generation}
+                  type="button"
+                  role="tab"
+                  id={`generation-tab-${generation}`}
+                  aria-selected={selectedGeneration === generation}
+                  aria-controls="generation-panel"
+                  onClick={() => setSelectedGeneration(generation)}
                   className={cn(
-                    careersTypography.contentSupporting,
-                    'mt-2 font-semibold text-foreground-muted',
+                    'border-b-2 px-5 py-3 text-label font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-primary',
+                    selectedGeneration === generation
+                      ? 'border-primary text-primary'
+                      : 'border-transparent text-foreground-muted hover:text-foreground',
                   )}
                 >
-                  {member.role}
+                  {generation}기
+                </button>
+              ))}
+            </div>
+            <div
+              id="generation-panel"
+              role="tabpanel"
+              aria-labelledby={`generation-tab-${selectedGeneration}`}
+              className="pt-8"
+            >
+              <h3 className={cn(careersTypography.contentMain, 'font-bold text-foreground')}>
+                {selectedGeneration}기 팀원들
+              </h3>
+              {selectedGeneration !== 4 && (
+                <p className="mt-2 text-body-1 text-foreground-muted">
+                  기수별 구성은 확인 후 반영할 예정이에요.
                 </p>
-                <a
-                  href={member.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${member.name} LinkedIn 프로필로 이동`}
-                  className="mt-auto flex w-full items-end justify-between text-left text-label font-semibold text-foreground transition-colors duration-140 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                >
-                  <span>LinkedIn</span>
-                  <span className="flex size-10 items-center justify-center rounded-r3 bg-primary text-primary-foreground">
-                    <LinkedInIcon className="size-5" aria-hidden="true" />
-                  </span>
-                </a>
-              </article>
-            ))}
+              )}
+              <div className="mt-12 grid gap-4 md:grid-cols-2 md:gap-6 xl:grid-cols-4">
+                {(selectedGeneration === 4 ? fourthGenerationMembers : teamMembers).map(
+                  (member) => (
+                    <article
+                      key={member.id}
+                      className="flex min-h-[18rem] flex-col rounded-r4 border border-border bg-surface p-6"
+                    >
+                      <h3
+                        className={cn(
+                          careersTypography.contentMain,
+                          'font-semibold text-foreground',
+                        )}
+                      >
+                        {member.name}
+                      </h3>
+                      <p
+                        className={cn(
+                          careersTypography.contentSupporting,
+                          'mt-2 font-semibold text-foreground-muted',
+                        )}
+                      >
+                        {member.role}
+                      </p>
+                      {member.linkedinUrl ? (
+                        <a
+                          href={member.linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${member.name} LinkedIn 프로필로 이동`}
+                          className="mt-auto flex w-full items-end justify-between text-left text-label font-semibold text-foreground transition-colors duration-140 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                        >
+                          <span>LinkedIn</span>
+                          <span className="flex size-10 items-center justify-center rounded-r3 bg-primary text-primary-foreground">
+                            <LinkedInIcon className="size-5" aria-hidden="true" />
+                          </span>
+                        </a>
+                      ) : (
+                        <span
+                          className="mt-auto flex size-10 items-center justify-center rounded-r3 bg-neutral-200 text-foreground-muted"
+                          aria-label="LinkedIn 링크 준비 중"
+                        >
+                          <LinkedInIcon className="size-5" aria-hidden="true" />
+                        </span>
+                      )}
+                    </article>
+                  ),
+                )}
+              </div>
+            </div>
           </div>
         </motion.article>
       </Content>
