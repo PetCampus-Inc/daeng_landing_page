@@ -23,10 +23,10 @@ export function CareersHeroSection({ className }: { className?: string }) {
           transition={{ duration: 0.5, ease: 'easeInOut' }}
         >
           <p className={cn(careersTypography.sectionGuide, 'font-semibold text-primary')}>
-            Careers
+            Join us
           </p>
           <h1 className={cn(careersTypography.sectionMain, 'mt-4 font-bold text-foreground')}>
-            함께 성장할 동료를 찾습니다
+            똑독의 다음 이야기를 함께 만들어요
           </h1>
           <p
             className={cn(
@@ -34,8 +34,8 @@ export function CareersHeroSection({ className }: { className?: string }) {
               'mt-2 text-foreground-muted xl:mt-4',
             )}
           >
-            반려동물과 보호자를 위한 더 나은 서비스를 만들어갈
-            <br /> 열정 넘치는 분들을 기다립니다.
+            실제 사용자가 있는 반려견 유치원 플랫폼, 똑독의 다음 버전를 함께 만들어갈 팀원을
+            찾습니다. 기존 팀원들이 온보딩과 인수인계를 도와드릴게요.
           </p>
         </motion.div>
       </Content>

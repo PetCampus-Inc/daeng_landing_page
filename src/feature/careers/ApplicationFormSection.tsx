@@ -95,7 +95,7 @@ export function ApplicationFormSection({
       console.error('지원 알림 전송에 실패했습니다.', error);
     });
 
-    alert('지원이 완료되었습니다! 검토 후 연락드리겠습니다.');
+    alert('신청해 주셔서 감사합니다! 내용을 살펴본 뒤 연락드릴게요.');
     setFormData({
       name: '',
       phone: '',
@@ -124,9 +124,11 @@ export function ApplicationFormSection({
           viewport={{ once: true }}
           transition={{ duration: 0.5, ease: 'easeInOut' }}
         >
-          <p className={cn(careersTypography.sectionGuide, 'font-semibold text-primary')}>Apply</p>
+          <p className={cn(careersTypography.sectionGuide, 'font-semibold text-primary')}>
+            Join us
+          </p>
           <h2 className={cn(careersTypography.sectionMain, 'mt-4 font-bold text-foreground')}>
-            지원하기
+            함께하기
           </h2>
           <p
             className={cn(
@@ -134,7 +136,7 @@ export function ApplicationFormSection({
               'mt-2 text-foreground-muted xl:mt-4',
             )}
           >
-            아래 양식을 작성해 주시면 검토 후 연락드리겠습니다.
+            관심 분야와 함께하고 싶은 이야기를 남겨주시면 내용을 살펴본 뒤 연락드릴게요.
           </p>
         </motion.div>
 
@@ -231,7 +233,7 @@ export function ApplicationFormSection({
 
             <div className="flex flex-col gap-2">
               <label htmlFor="position" className={labelClassName}>
-                지원 포지션 <span className="text-primary">*</span>
+                관심 분야 <span className="text-primary">*</span>
               </label>
               <select
                 id="position"
@@ -241,7 +243,7 @@ export function ApplicationFormSection({
                 required
                 className={inputClassName}
               >
-                <option value="">포지션을 선택해주세요</option>
+                <option value="">관심 분야를 선택해주세요</option>
                 {POSITIONS.map((pos) => (
                   <option key={pos.id} value={pos.id}>
                     {pos.title}
@@ -272,7 +274,7 @@ export function ApplicationFormSection({
 
           <div className="flex flex-col gap-2">
             <label htmlFor="portfolio" className={labelClassName}>
-              포트폴리오 / 이력서 링크 <span className="text-foreground-muted">(선택)</span>
+              나를 소개할 수 있는 링크 <span className="text-foreground-muted">(선택)</span>
             </label>
             <input
               type="url"
@@ -294,7 +296,7 @@ export function ApplicationFormSection({
               name="introduction"
               value={formData.introduction}
               onChange={handleChange}
-              placeholder="간단한 자기소개와 지원 동기를 작성해주세요."
+              placeholder="간단한 자기소개와 똑독과 함께하고 싶은 이유를 들려주세요."
               required
               rows={5}
               className={cn(inputClassName, 'resize-none')}
@@ -327,7 +329,7 @@ export function ApplicationFormSection({
             type="submit"
             className="h-11 w-full rounded-r3 bg-primary px-6 text-label-lg font-bold text-primary-foreground transition-colors duration-140 hover:bg-orange-600 active:bg-orange-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
-            지원서 제출하기
+            함께하기 신청
           </button>
         </motion.form>
       </Content>

@@ -32,7 +32,7 @@ export async function Footer({ className }: FooterProps) {
                 일하는 방식
               </Link>
               <Link href="/careers" className="text-white">
-                지원하기
+                함께하기
               </Link>
               <Link
                 href={appInfo.termsUrl}

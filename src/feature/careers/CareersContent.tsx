@@ -3,6 +3,7 @@
 import { useState, useRef } from 'react';
 
 import { CareersHeroSection } from './CareersHeroSection';
+import { ProjectDetailsSection } from './ProjectDetailsSection';
 import { JobListSection } from './JobListSection';
 import { ApplicationFormSection } from './ApplicationFormSection';
 
@@ -18,6 +19,7 @@ export function CareersContent() {
   return (
     <div className="w-screen">
       <CareersHeroSection />
+      <ProjectDetailsSection />
       <JobListSection onSelectPosition={handleSelectPosition} />
       <div ref={formRef}>
         <ApplicationFormSection selectedPosition={selectedPosition} />

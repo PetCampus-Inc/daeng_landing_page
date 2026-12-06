@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 import { CareersContent } from '@/feature/careers/CareersContent';
 
 export const metadata: Metadata = {
-  title: '지원하기 | 똑독',
-  description: '똑독과 함께 성장할 동료를 찾습니다. 지금 지원하세요!',
+  title: '함께하기 | 똑독',
+  description: '실제 운영 중인 반려견 유치원 플랫폼 똑독의 다음 버전를 함께 만들 팀원을 찾습니다.',
 };
 
 export default function CareersPage() {
