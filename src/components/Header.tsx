@@ -22,7 +22,7 @@ const NAV_ITEMS = [
 const PAGE_NAV_ITEMS = [
   { label: '똑독', href: '/' },
   { label: '일하는 방식', href: '/work' },
-  { label: '지원하기', href: '/careers' },
+  { label: '함께하기', href: '/careers' },
 ];
 
 export function Header() {

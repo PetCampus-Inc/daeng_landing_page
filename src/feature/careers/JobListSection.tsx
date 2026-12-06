@@ -68,10 +68,10 @@ export function JobListSection({ className, onSelectPosition }: JobListSectionPr
           transition={{ duration: 0.5, ease: 'easeInOut' }}
         >
           <p className={cn(careersTypography.sectionGuide, 'font-semibold text-primary')}>
-            Open positions
+            Join the team
           </p>
           <h2 className={cn(careersTypography.sectionMain, 'mt-4 font-bold text-foreground')}>
-            채용 중인 포지션
+            함께할 팀원을 찾고 있어요
           </h2>
         </motion.div>
         <div className="grid gap-6 md:grid-cols-2">
