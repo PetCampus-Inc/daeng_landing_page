@@ -23,6 +23,7 @@ const PAGE_NAV_ITEMS = [
   { label: '똑독', href: '/' },
   { label: '일하는 방식', href: '/work' },
   { label: '함께하기', href: '/careers' },
+  { label: '블로그', href: 'https://blog.knockdog.net/' },
 ];
 
 export function Header() {
@@ -87,7 +88,7 @@ export function Header() {
 
           <nav
             aria-label="랜딩페이지 섹션"
-            className="hidden min-w-max items-center gap-6 md:ml-6 md:flex md:max-[920px]:hidden xl:ml-0"
+            className="hidden min-w-max items-center gap-6 md:ml-6 md:flex md:max-[1000px]:ml-0 md:max-[1000px]:gap-5 md:max-[920px]:hidden xl:ml-0"
           >
             {NAV_ITEMS.map((item) => (
               <Link
@@ -109,7 +110,7 @@ export function Header() {
           <div className="flex min-w-max shrink-0 items-center justify-self-end gap-2 xl:gap-4">
             <nav
               aria-label="페이지 이동"
-              className="hidden h-11 min-w-max items-center rounded-full border border-border bg-white px-6 md:flex md:max-[920px]:h-auto md:max-[920px]:rounded-none md:max-[920px]:border-0 md:max-[920px]:bg-transparent md:max-[920px]:px-0"
+              className="hidden h-11 min-w-max items-center rounded-full border border-border bg-white px-6 md:flex md:max-[1000px]:px-4 md:max-[920px]:h-auto md:max-[920px]:rounded-none md:max-[920px]:border-0 md:max-[920px]:bg-transparent md:max-[920px]:px-0"
             >
               {PAGE_NAV_ITEMS.slice(1).map((item, index) => (
                 <div key={item.href} className="flex items-center">

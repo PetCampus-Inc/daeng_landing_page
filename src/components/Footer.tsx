@@ -34,6 +34,9 @@ export async function Footer({ className }: FooterProps) {
               <Link href="/careers" className="text-white">
                 함께하기
               </Link>
+              <Link href="https://blog.knockdog.net/" className="text-white">
+                블로그
+              </Link>
               <Link
                 href={appInfo.termsUrl}
                 target="_blank"
