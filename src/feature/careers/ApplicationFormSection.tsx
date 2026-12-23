@@ -29,6 +29,7 @@ export function ApplicationFormSection({
     portfolio: '',
     introduction: '',
     wantsJoinNotification: false,
+    privacyConsent: false,
   });
 
   useEffect(() => {
@@ -51,6 +52,10 @@ export function ApplicationFormSection({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!formData.privacyConsent) {
+      return;
+    }
 
     const positionTitle =
       POSITIONS.find((p) => p.id === formData.position)?.title || formData.position;
@@ -107,6 +112,7 @@ export function ApplicationFormSection({
       portfolio: '',
       introduction: '',
       wantsJoinNotification: false,
+      privacyConsent: false,
     });
   };
 
@@ -320,10 +326,54 @@ export function ApplicationFormSection({
             </span>
           </label>
 
-          <p className="text-11 leading-relaxed text-foreground-muted">
-            제출 정보는 Knockdog 팀원 모집 검토 및 결과 안내에만 사용하며, 모집 종료 후 3개월 이내
-            삭제합니다.
-          </p>
+          <div
+            id="privacyConsentNotice"
+            className="flex flex-col gap-3 rounded-r3 border border-border bg-surface p-4 md:p-5"
+          >
+            <p className="text-body-2 font-semibold text-foreground">개인정보 수집·이용 안내</p>
+            <dl className="flex flex-col gap-2 text-caption-1 text-foreground-muted">
+              <div className="flex flex-col gap-1">
+                <dt className="font-semibold text-foreground">수집·이용 목적</dt>
+                <dd>Knockdog 팀원 모집 검토, 합류 여부 및 결과 안내</dd>
+              </div>
+              <div className="flex flex-col gap-1">
+                <dt className="font-semibold text-foreground">수집 항목</dt>
+                <dd className="flex flex-col gap-1">
+                  <span>
+                    [필수] 이름, 연락처, 이메일, 성별, 거주지역, 관심 분야, 재직여부, 자기소개
+                  </span>
+                  <span>[선택] 나를 소개할 수 있는 링크(포트폴리오)</span>
+                </dd>
+              </div>
+              <div className="flex flex-col gap-1">
+                <dt className="font-semibold text-foreground">보유 및 이용 기간</dt>
+                <dd className="text-body-2 font-bold text-foreground">
+                  모집 종료 후 3개월 이내 삭제
+                </dd>
+              </div>
+              <div className="flex flex-col gap-1">
+                <dt className="font-semibold text-foreground">동의 거부 권리 및 불이익</dt>
+                <dd>
+                  개인정보 수집·이용 동의를 거부할 권리가 있으며, 동의를 거부하실 경우 팀원 모집
+                  신청이 제한됩니다.
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <label htmlFor="privacyConsent" className="flex items-start gap-3 cursor-pointer">
+            <input
+              type="checkbox"
+              id="privacyConsent"
+              name="privacyConsent"
+              checked={formData.privacyConsent}
+              onChange={handleChange}
+              required
+              aria-describedby="privacyConsentNotice"
+              className="mt-0.5 size-5 shrink-0 accent-primary"
+            />
+            <span className={labelClassName}>[필수] 개인정보 수집·이용에 동의합니다.</span>
+          </label>
 
           <button
             type="submit"
