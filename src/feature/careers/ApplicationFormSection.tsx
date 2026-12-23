@@ -294,17 +294,23 @@ export function ApplicationFormSection({
           </div>
 
           <div className="flex flex-col gap-2">
-            <label htmlFor="introduction" className={labelClassName}>
-              자기소개 <span className="text-primary">*</span>
-            </label>
+            <div className="flex items-center justify-between gap-2">
+              <label htmlFor="introduction" className={labelClassName}>
+                자기소개 <span className="text-primary">*</span>
+              </label>
+              <span className="text-caption-1 font-semibold text-foreground-muted">
+                {formData.introduction.length} / 100자
+              </span>
+            </div>
             <textarea
               id="introduction"
               name="introduction"
               value={formData.introduction}
               onChange={handleChange}
-              placeholder="간단한 자기소개와 똑독과 함께하고 싶은 이유를 들려주세요."
+              placeholder="간단한 자기소개와 함께하고 싶은 이유를 100자 이내로 적어주세요."
               required
-              rows={5}
+              rows={2}
+              maxLength={100}
               className={cn(inputClassName, 'resize-none')}
             />
           </div>
