@@ -59,7 +59,7 @@ export async function Footer({ className }: FooterProps) {
                 rel="noopener noreferrer"
                 className="text-white"
               >
-                이용정책
+                위치기반서비스 이용약관
               </Link>
             </div>
           </div>

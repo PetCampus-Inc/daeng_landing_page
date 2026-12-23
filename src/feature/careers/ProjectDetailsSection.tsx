@@ -61,9 +61,8 @@ export function ProjectDetailsSection() {
                 실제 사용자와 함께 만드는 똑독의 다음 버전
               </h2>
               <p className={cn(careersTypography.contentSupporting, 'mt-3 text-foreground-muted')}>
-                똑독은 Android와 iOS에서 운영 중인 반려견 유치원 플랫폼입니다. 매달 300~400명의
-                사용자가 이용하는 서비스를 함께 운영하며, 사용자와 운영 과정에서 발견한 문제를
-                해결합니다.
+                똑독은 Android와 iOS에서 운영 중인 반려견 유치원 플랫폼입니다. 실제 운영 중인
+                서비스의 다음 버전을 함께 만들며, 사용자와 운영 과정에서 발견한 문제를 해결합니다.
               </p>
             </div>
             <div className="grid gap-6 md:grid-cols-2">
